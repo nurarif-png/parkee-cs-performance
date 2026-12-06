@@ -1560,6 +1560,25 @@ function syncScores() {
   previewStatus();
 }
 
+/** Pengaman input manual: % kontribusi selalu diturunkan dari poin (bobot/5). */
+const AN_POIN_MAP = [
+  ['fFrSLAPoin','fFrSLAPct',5], ['fResTimePoin','fResTimePct',4], ['fFCRPoin','fFCRPct',2],
+  ['fCSATPoin','fCSATPct',4], ['fQAPoin','fQAPct',3], ['fAttendancePoin','fAttendancePct',2]
+];
+function anSyncPctFromPoin(onlyId) {
+  AN_POIN_MAP.forEach(([pid, cid, rate]) => {
+    if (onlyId && onlyId !== pid) return;
+    const pEl = $(pid), cEl = $(cid);
+    if (!pEl || !cEl) return;
+    const raw = String(pEl.value || '').trim();
+    if (!raw) return;
+    const p = parseFloat(raw.replace(',', '.'));
+    if (isNaN(p)) return;
+    cEl.value = (Math.round(p * rate * 100) / 100) + '%';
+  });
+  syncScores();
+}
+
 function openModal() { $('modalWrap').classList.add('open'); $('mTitle').textContent = 'Tambah Data KPI'; $('fEditIdx').value = ''; $('kpiForm').reset(); syncScores(); }
 function closeModal() { $('modalWrap').classList.remove('open'); }
 function handleModalClick(e) { if (e.target === $('modalWrap')) closeModal(); }
@@ -1581,7 +1600,19 @@ function saveData(e) {
   const PCT_IDS = ['fFrSLAPct','fResTimePct','fFCRPct','fCSATPct','fQAPct','fAttendancePct'];
   const missing = PCT_IDS.filter(id => !String($(id)?.value || '').trim());
   if (missing.length) { alert('Kolom % kontribusi belum lengkap:\n• ' + missing.join('\n• ')); return; }
+  anSyncPctFromPoin();
   syncScores();
+  // Pengaman: kalau masih ada % yang tidak sama dengan poin x bobot/5, tawarkan koreksi
+  const bad = AN_POIN_MAP.filter(([pid, cid, rate]) => {
+    const p = parseFloat(String(get(pid)).replace(',', '.'));
+    const c = parseFloat(String(get(cid)).replace('%', '').replace(',', '.'));
+    return !isNaN(p) && !isNaN(c) && Math.abs(c - p * rate) > 0.011;
+  });
+  if (bad.length) {
+    if (!confirm(`Ada ${bad.length} kolom % yang tidak sesuai poin:\n` + bad.map(([pid,cid,rate]) => `• ${get(cid)} (harusnya poin × ${rate}%)`).join('\n') + `\n\nBetulkan otomatis dari poin?`)) return;
+    anSyncPctFromPoin();
+    syncScores();
+  }
   const grandTotal = get('fGrandTotal');
   const gtN = parseFloat(grandTotal);
   if (!isNaN(gtN) && gtN > 100) {
@@ -2048,6 +2079,10 @@ window.addEventListener('DOMContentLoaded', async () => {
   // Auto-hitung Total SL / Total SQ / Grand Total saat % kontribusi diubah di form
   document.getElementById('kpiForm')?.addEventListener('input', e => {
     if (['fFrSLAPct','fResTimePct','fFCRPct','fCSATPct','fQAPct','fAttendancePct'].includes(e.target.id)) syncScores();
+    if (['fFrSLAPoin','fResTimePoin','fFCRPoin','fCSATPoin','fQAPoin','fAttendancePoin'].includes(e.target.id)) anSyncPctFromPoin(e.target.id);
+  });
+  document.getElementById('kpiForm')?.addEventListener('change', e => {
+    if (['fFrSLAPoin','fResTimePoin','fFCRPoin','fCSATPoin','fQAPoin','fAttendancePoin'].includes(e.target.id)) anSyncPctFromPoin(e.target.id);
   });
   $('tbDate').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   const th = $('th-grandTotal'); if (th) th.classList.add('sort-active');
