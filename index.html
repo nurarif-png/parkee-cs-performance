@@ -328,12 +328,12 @@ input::placeholder{color:var(--g3)}
 #panel-analitik .anx-fill{height:100%;border-radius:999px;transition:width .5s cubic-bezier(.4,0,.2,1)}
 #panel-analitik .anx-heat{width:100%;border-collapse:separate;border-spacing:5px}
 #panel-analitik .anx-heat th{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#919EAB;padding:0 3px 4px;text-align:center;line-height:1.35;vertical-align:bottom}
-#panel-analitik .anx-heat th small{display:block;font-size:9px;font-weight:600;letter-spacing:0;text-transform:none;color:#B8C2CC}
+#panel-analitik .anx-heat th small{display:block;font-size:9.6px;font-weight:600;letter-spacing:0;text-transform:none;color:#919EAB;line-height:1.4}
 #panel-analitik .anx-heat td{padding:10px 6px;border-radius:10px;text-align:center;font-size:12px;font-weight:700}
 #panel-analitik .anx-heat td small{font-size:9.5px;font-weight:600;opacity:.7}
 #panel-analitik .anx-heat td.nm,#panel-analitik .anx-heat th.nm{text-align:left;background:transparent;padding-left:0;min-width:104px}
 #panel-analitik .anx-heat td.nm{font-size:12px;font-weight:600;color:#1C252E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#panel-analitik .anx-note{font-size:10.8px;color:#919EAB;margin-top:10px;line-height:1.5}
+#panel-analitik .anx-note{font-size:11.2px;color:#7C8899;margin-top:10px;line-height:1.55}
 #panel-analitik .anx-donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 #panel-analitik .anx-agent-row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
 #panel-analitik .anx-agent-row .nm{font-size:11.8px;font-weight:600;color:#1C252E;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -388,6 +388,20 @@ input::placeholder{color:var(--g3)}
   #panel-analitik .anx-title{font-size:22px}
 }
 
+
+#panel-analitik .anx-num{width:20px;height:20px;border-radius:6px;background:#F4F6F8;color:#637381;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+#panel-analitik .anx-donut-center{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 2px}
+#panel-analitik .anx-legend-under{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:11.8px;color:#637381}
+#panel-analitik .anx-legend-under span{display:inline-flex;align-items:center;gap:7px}
+#panel-analitik .anx-legend-under i{width:10px;height:10px;border-radius:3px;display:inline-block}
+#panel-analitik .anx-legend-under b{color:#1C252E}
+#panel-analitik .anx-agent-list{width:100%;max-width:330px;margin:2px auto 0}
+#panel-analitik .anx-scale{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+#panel-analitik .anx-scale span{display:inline-flex;align-items:center;gap:6px;font-size:11.2px;color:#637381;font-weight:500}
+#panel-analitik .anx-scale i{width:12px;height:12px;border-radius:4px;display:inline-block}
+#panel-analitik .anx-score .ft b{color:#fff;font-weight:700}
+
+#panel-analitik .anx-bar-top b .gl{color:#919EAB;font-weight:500}
 </style>
 </head>
 <body>
@@ -568,7 +582,7 @@ input::placeholder{color:var(--g3)}
       <div>
         <div class="anx-overline">CS Performance</div>
         <div class="anx-title">Analitik</div>
-        <div class="anx-sub">Tren performa, kontribusi tiap metrik, dan kualitas input manual — mengikuti filter global di Overview.</div>
+        <div class="anx-sub">Penjelasan sederhana soal skor tim: bagaimana trennya, bagian mana yang sudah bagus, dan mana yang perlu dibenahi.</div>
       </div>
       <div class="anx-ctl">
         <div class="anx-seg" id="anSeg">
@@ -583,46 +597,16 @@ input::placeholder{color:var(--g3)}
 
     <div class="anx-hero" id="anHero"></div>
 
-    <div class="anx-grid anx-2-1">
+    <div class="anx-grid">
       <section class="anx-card">
         <div class="anx-ch">
           <div>
-            <h3><img class="anx-ic" src="https://api.iconify.design/solar/chart-2-linear.svg?color=%231C252E" alt=""> Tren Grand Total</h3>
-            <p>Skor per periode per agen · garis putus-putus = target 90%</p>
+            <h3><span class="anx-num">1</span> Perjalanan Skor Tiap Agen</h3>
+            <p>Tiap titik = satu periode penilaian. Garis makin naik = makin bagus. Garis putus-putus merah = batas target 90.</p>
           </div>
           <div class="anx-legend" id="anTrendLegend"></div>
         </div>
         <div id="anTrend"></div>
-      </section>
-      <section class="anx-card">
-        <div class="anx-ch">
-          <div>
-            <h3><img class="anx-ic" src="https://api.iconify.design/solar/target-linear.svg?color=%231C252E" alt=""> Kontribusi vs Bobot</h3>
-            <p>Rata-rata capaian tiap metrik</p>
-          </div>
-        </div>
-        <div id="anContrib"></div>
-      </section>
-    </div>
-
-    <div class="anx-grid anx-16-1">
-      <section class="anx-card">
-        <div class="anx-ch">
-          <div>
-            <h3><img class="anx-ic" src="https://api.iconify.design/solar/widget-5-linear.svg?color=%231C252E" alt=""> Peta Kekuatan Agen</h3>
-            <p>Capaian per metrik terhadap bobot maksimum</p>
-          </div>
-        </div>
-        <div id="anHeat"></div>
-      </section>
-      <section class="anx-card">
-        <div class="anx-ch">
-          <div>
-            <h3><img class="anx-ic" src="https://api.iconify.design/solar/pie-chart-2-linear.svg?color=%231C252E" alt=""> Sebaran Status</h3>
-            <p>Achieved vs Not Achieved</p>
-          </div>
-        </div>
-        <div id="anDonut"></div>
       </section>
     </div>
 
@@ -630,8 +614,41 @@ input::placeholder{color:var(--g3)}
       <section class="anx-card">
         <div class="anx-ch">
           <div>
-            <h3><img class="anx-ic" src="https://api.iconify.design/solar/ranking-linear.svg?color=%231C252E" alt=""> Perubahan Terakhir</h3>
-            <p>Periode terbaru vs sebelumnya</p>
+            <h3><span class="anx-num">2</span> Berapa yang Lolos Target</h3>
+            <p>Satu penilaian dihitung lolos kalau skornya 90 atau lebih.</p>
+          </div>
+        </div>
+        <div id="anDonut"></div>
+      </section>
+      <section class="anx-card">
+        <div class="anx-ch">
+          <div>
+            <h3><span class="anx-num">3</span> Poin Didapat vs Poin Maksimal</h3>
+            <p>Batang penuh = poin maksimal. Batang paling pendek = bagian yang paling perlu dibenahi.</p>
+          </div>
+        </div>
+        <div id="anContrib"></div>
+      </section>
+    </div>
+
+    <div class="anx-grid">
+      <section class="anx-card">
+        <div class="anx-ch">
+          <div>
+            <h3><span class="anx-num">4</span> Kekuatan per Aspek</h3>
+            <p>Angka di tiap kotak = poin yang didapat dari poin maksimal aspek itu.</p>
+          </div>
+        </div>
+        <div id="anHeat"></div>
+      </section>
+    </div>
+
+    <div class="anx-grid anx-1-1">
+      <section class="anx-card">
+        <div class="anx-ch">
+          <div>
+            <h3><span class="anx-num">5</span> Perubahan Terakhir</h3>
+            <p>Skor periode terbaru dibanding periode sebelumnya.</p>
           </div>
         </div>
         <div id="anDelta"></div>
@@ -639,8 +656,8 @@ input::placeholder{color:var(--g3)}
       <section class="anx-card">
         <div class="anx-ch">
           <div>
-            <h3><img class="anx-ic" src="https://api.iconify.design/solar/lightbulb-bolt-linear.svg?color=%231C252E" alt=""> Insight</h3>
-            <p>Otomatis dari rentang terpilih</p>
+            <h3><span class="anx-num">6</span> Yang Bisa Disimpulkan</h3>
+            <p>Ringkasan otomatis dari data pada rentang yang dipilih.</p>
           </div>
         </div>
         <div id="anInsight"></div>
@@ -651,8 +668,8 @@ input::placeholder{color:var(--g3)}
       <section class="anx-card">
         <div class="anx-ch">
           <div>
-            <h3><img class="anx-ic" src="https://api.iconify.design/solar/shield-check-linear.svg?color=%231C252E" alt=""> Validasi Input</h3>
-            <p>Aturan: % kontribusi = Poin × (bobot ÷ 5)</p>
+            <h3><span class="anx-num">7</span> Cek Konsistensi Data</h3>
+            <p>Membandingkan isian manual "poin" dengan "% kontribusi". Kalau beda, skor jadi tidak akurat.</p>
           </div>
           <span class="anx-badge" id="anValBadge">—</span>
         </div>
@@ -662,8 +679,8 @@ input::placeholder{color:var(--g3)}
 
     <div class="anx-grid" style="margin-bottom:0">
       <section class="anx-card">
-        <details class="anx-formula" open>
-          <summary><img class="anx-ic" src="https://api.iconify.design/solar/document-text-linear.svg?color=%231C252E" alt=""> Formula &amp; ambang penilaian</summary>
+        <details class="anx-formula">
+          <summary><img class="anx-ic" src="https://api.iconify.design/solar/document-text-linear.svg?color=%231C252E" alt=""> Cara skor dihitung</summary>
           <div id="anFormula"></div>
         </details>
       </section>
@@ -1705,12 +1722,12 @@ function updateStorageStatus() {
    ANALITIK (v2 · PARKEE style)
    ═══════════════════ */
 const AN_M = [
-  { k:'frSLAPct',      p:'frSLAPoin',      l:'FR SLA',     max:25, blok:'SL' },
-  { k:'resTimePct',    p:'resTimePoin',    l:'Res. Time',  max:20, blok:'SL' },
-  { k:'fcrPct',        p:'fcrPoin',        l:'FCR',        max:10, blok:'SL' },
-  { k:'csatPct',       p:'csatPoin',       l:'CSAT',       max:20, blok:'SQ' },
-  { k:'qaPct',         p:'qaPoin',         l:'QA Score',   max:15, blok:'SQ' },
-  { k:'attendancePct', p:'attendancePoin', l:'Attendance', max:10, blok:'SQ' }
+  { k:'frSLAPct',      p:'frSLAPoin',      l:'FR SLA',     g:'kecepatan balas pertama', max:25, blok:'SL' },
+  { k:'resTimePct',    p:'resTimePoin',    l:'Res. Time',  g:'lama penyelesaian',       max:20, blok:'SL' },
+  { k:'fcrPct',        p:'fcrPoin',        l:'FCR',        g:'selesai sekali chat',     max:10, blok:'SL' },
+  { k:'csatPct',       p:'csatPoin',       l:'CSAT',       g:'kepuasan pelanggan',      max:20, blok:'SQ' },
+  { k:'qaPct',         p:'qaPoin',         l:'QA Score',   g:'nilai kualitas kerja',    max:15, blok:'SQ' },
+  { k:'attendancePct', p:'attendancePoin', l:'Attendance', g:'kehadiran',               max:10, blok:'SQ' }
 ];
 const AN_COL = ['#1C252E','#60C3F9','#F5A623','#069E2D','#CA002A','#7A5AF8'];
 let anRangeVal = 6;
@@ -1798,24 +1815,26 @@ function anRenderHero(d, agents, periods) {
   const weak = agg.slice().sort((a,b) => a.share - b.share)[0];
   const strong = agg.slice().sort((a,b) => b.share - a.share)[0];
 
+  const num = v => Number(v).toFixed(1).replace('.', ',');
   const chip = isNaN(delta)
-    ? '<span class="anx-chip">— belum ada pembanding</span>'
-    : `<span class="anx-chip ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${delta > 0 ? '▲' : delta < 0 ? '▼' : '•'} ${Math.abs(delta).toFixed(1)} pts vs periode lalu</span>`;
+    ? '<span class="anx-chip">Belum ada periode pembanding</span>'
+    : `<span class="anx-chip ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${delta > 0 ? '▲' : delta < 0 ? '▼' : '•'} ${num(Math.abs(delta))} poin dari periode sebelumnya</span>`;
 
   const stat = (lb, vl, ft, color) => `<div class="anx-stat"><div><div class="lb">${lb}</div><div class="vl"${color ? ` style="color:${color}"` : ''}>${vl}</div></div><div class="ft">${ft}</div></div>`;
 
   anSet('anHero', `
     <div class="anx-score">
-      <div class="lb">Rata-rata Grand Total</div>
-      <div class="vl">${isNaN(avg) ? '—' : avg.toFixed(1)}<small>%</small></div>
+      <div class="lb">Rata-rata Skor Tim</div>
+      <div class="vl">${isNaN(avg) ? '—' : num(avg)}<small>%</small></div>
       <div style="margin-top:8px">${chip}</div>
-      <div class="ft">${d.length} entri · ${periods.length} periode · target 90%</div>
+      <div class="ft" style="margin-top:10px;line-height:1.55">Artinya: dari 100 poin, tim rata-rata dapat <b>${isNaN(avg) ? '—' : num(avg)}</b>. Target minimal <b>90</b>.</div>
+      <div class="ft" style="margin-top:6px;opacity:.75">${d.length} penilaian · ${periods.length} periode</div>
     </div>
     <div class="anx-stats">
-      ${stat('Achieved Rate', isNaN(rate) ? '—' : Math.round(rate) + '%', `${ach} dari ${d.length} entri lolos target`, rate >= 50 ? '#069E2D' : '#D50023')}
-      ${stat('Agen Terbaik', ranked.length ? anEsc(ranked[0].n) : '—', ranked.length ? `Avg ${ranked[0].avg.toFixed(1)}% · ${ranked[0].c} periode` : 'Belum ada data')}
-      ${stat('Metrik Terlemah', weak ? weak.l : '—', weak ? `${weak.avg.toFixed(1)} dari ${weak.max} · potensi +${(weak.max - weak.avg).toFixed(1)} poin` : '—', '#D50023')}
-      ${stat('Metrik Terkuat', strong ? strong.l : '—', strong ? `${strong.avg.toFixed(1)} dari ${strong.max} · ${Math.round(strong.share)}% bobot` : '—', '#069E2D')}
+      ${stat('Lolos Target', isNaN(rate) ? '—' : Math.round(rate) + '%', `${ach} dari ${d.length} penilaian dapat skor 90+`, rate >= 50 ? '#069E2D' : '#D50023')}
+      ${stat('Agen Terbaik', ranked.length ? anEsc(ranked[0].n) : '—', ranked.length ? `Rata-rata ${num(ranked[0].avg)}% dari ${ranked[0].c} periode` : 'Belum ada data')}
+      ${stat('Paling Perlu Dibenahi', weak ? weak.l : '—', weak ? `${num(weak.avg)} dari ${weak.max} poin · kurang ${num(weak.max - weak.avg)} poin` : '—', '#D50023')}
+      ${stat('Paling Kuat', strong ? strong.l : '—', strong ? `${num(strong.avg)} dari ${strong.max} poin · ${Math.round(strong.share)}% maksimal` : '—', '#069E2D')}
     </div>`);
 }
 
@@ -1870,18 +1889,22 @@ function anRenderContrib(d) {
     const share = r.avg / r.max * 100;
     const col = share >= 90 ? '#069E2D' : share >= 75 ? '#F5A623' : '#FF1744';
     return `<div class="anx-bar">
-      <div class="anx-bar-top"><b>${r.l}<span style="color:#B8C2CC;font-weight:600"> · maks ${r.max}</span></b>
-        <span><strong style="color:#1C252E">${r.avg.toFixed(1)}</strong> <span style="color:#B8C2CC">(${Math.round(share)}%)</span></span></div>
+      <div class="anx-bar-top"><b>${r.l}<span class="gl"> · ${r.g} · maks ${r.max}</span></b>
+        <span><strong style="color:#1C252E">${r.avg.toFixed(1).replace('.', ',')}</strong> <span style="color:#B8C2CC">· kurang ${(r.max - r.avg).toFixed(1).replace('.', ',')}</span></span></div>
       <div class="anx-track" title="${r.l}: ${r.avg.toFixed(2)} dari ${r.max}"><div class="anx-fill" style="width:${Math.min(100, share).toFixed(1)}%;background:${col}"></div></div>
     </div>`;
   }).join('');
-  anSet('anContrib', html + `<div class="anx-note">Total <strong style="color:#1C252E">${tot.toFixed(1)} / 100</strong> · ${tot >= 90 ? 'di atas target' : 'kurang ' + (90 - tot).toFixed(1) + ' poin dari target'}. Blok SL maks 55, SQ maks 45.</div>`);
+  anSet('anContrib', html + `<div class="anx-scale" style="margin-top:14px">
+      <span><i style="background:#069E2D"></i>Sudah maksimal (90%+)</span>
+      <span><i style="background:#F5A623"></i>Cukup (75–89%)</span>
+      <span><i style="background:#FF1744"></i>Perlu dibenahi (&lt;75%)</span>
+    </div><div class="anx-note">Total <strong style="color:#1C252E">${tot.toFixed(1).replace('.', ',')} dari 100</strong> · ${tot >= 90 ? 'sudah di atas target' : 'kurang ' + (90 - tot).toFixed(1).replace('.', ',') + ' poin dari target'}.</div>`);
 }
 
 /* ── HEATMAP ── */
 function anRenderHeat(d, agents) {
   if (!agents.length) { anSet('anHeat','<div class="anx-empty">Tidak ada data.</div>'); return; }
-  const head = '<tr><th class="nm">Agen</th>' + AN_M.map(m => `<th>${m.l}<small>maks ${m.max}</small></th>`).join('') + '<th>GT</th></tr>';
+  const head = '<tr><th class="nm">Agen</th>' + AN_M.map(m => `<th>${m.l}<small>${m.g}</small><small>maks ${m.max} poin</small></th>`).join('') + '<th>Skor</th></tr>';
   const body = agents.map(a => {
     const rs = d.filter(r => r.nama === a);
     const cells = AN_M.map(m => {
@@ -1894,7 +1917,13 @@ function anRenderHeat(d, agents) {
     return `<tr><td class="nm" title="${anEsc(a)}">${anEsc(a)}</td>${cells}<td style="background:#F4F6F8;color:#3A4A57">${isNaN(gt) ? '—' : gt.toFixed(1) + '%'}</td></tr>`;
   }).join('');
   anSet('anHeat', `<div style="overflow-x:auto"><table class="anx-heat">${head}${body}</table></div>
-    <div class="anx-note">Angka = rata-rata % kontribusi · dalam kurung = capaian terhadap bobot maksimum metrik.</div>`);
+    <div class="anx-scale">
+      <span><i style="background:#E7F8EC"></i>Bagus (90% ke atas)</span>
+      <span><i style="background:#FEF5E5"></i>Cukup (75–89%)</span>
+      <span><i style="background:#FFECEF"></i>Kurang (50–74%)</span>
+      <span><i style="background:#FFDCE2"></i>Perlu perbaikan (di bawah 50%)</span>
+    </div>
+    <div class="anx-note">Angka besar = poin yang didapat, angka dalam kurung = persentase dari poin maksimal aspek itu. Contoh: 17,9 (72%) berarti dapat 17,9 dari 25 poin.</div>`);
 }
 
 /* ── DONUT ── */
@@ -1903,13 +1932,13 @@ function anRenderDonut(d, agents) {
   const tot = rows.length;
   const ach = rows.filter(r => computeStatus(r.grandTotal) === 'Achieved').length;
   const pct = tot ? ach / tot * 100 : 0;
-  const R = 52, C = 2 * Math.PI * R;
-  const svg = `<svg viewBox="0 0 150 150" style="width:150px;height:150px;flex-shrink:0">
-    <circle cx="75" cy="75" r="${R}" fill="none" stroke="#FFE3E8" stroke-width="17"/>
-    <circle cx="75" cy="75" r="${R}" fill="none" stroke="#069E2D" stroke-width="17"
-      stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 75 75)"/>
-    <text x="75" y="71" text-anchor="middle" font-size="24" font-weight="800" fill="#1C252E" font-family="Figtree">${Math.round(pct)}%</text>
-    <text x="75" y="88" text-anchor="middle" font-size="9" font-weight="600" fill="#919EAB" font-family="Figtree">ACHIEVED</text>
+  const R = 62, C = 2 * Math.PI * R;
+  const svg = `<svg viewBox="0 0 170 170" style="width:186px;height:186px;display:block">
+    <circle cx="85" cy="85" r="${R}" fill="none" stroke="#FFE3E8" stroke-width="18"/>
+    <circle cx="85" cy="85" r="${R}" fill="none" stroke="#069E2D" stroke-width="18"
+      stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 85 85)"/>
+    <text x="85" y="80" text-anchor="middle" font-size="27" font-weight="800" fill="#1C252E" font-family="Figtree">${Math.round(pct)}%</text>
+    <text x="85" y="98" text-anchor="middle" font-size="9" font-weight="700" letter-spacing=".08em" fill="#919EAB" font-family="Figtree">LOLOS</text>
   </svg>`;
   const per = agents.map(a => {
     const rs = d.filter(r => r.nama === a && !isNaN(anN(r.grandTotal)));
@@ -1917,18 +1946,19 @@ function anRenderDonut(d, agents) {
     const p = rs.length ? ok / rs.length * 100 : 0;
     return `<div class="anx-agent-row">
       <span class="nm" title="${anEsc(a)}">${anEsc(a)}</span>
-      <div class="anx-agent-track"><div class="anx-fill" style="width:${p.toFixed(0)}%;background:#069E2D"></div></div>
-      <span class="pct">${ok}/${rs.length}</span>
+      <div class="anx-agent-track" style="width:110px"><div class="anx-fill" style="width:${p.toFixed(0)}%;background:#069E2D"></div></div>
+      <span class="pct">${ok} dari ${rs.length} lolos</span>
     </div>`;
   }).join('');
-  anSet('anDonut', `<div class="anx-donut-wrap">${svg}
-    <div style="flex:1;min-width:170px">
-      <div class="anx-legend" style="margin-bottom:14px">
-        <span><i style="background:#069E2D"></i>Achieved ${ach}</span>
-        <span><i style="background:#FFE3E8"></i>Not Achieved ${tot - ach}</span>
-      </div>${per}
-      <div class="anx-note" style="margin-top:2px">Total ${tot} entri pada rentang terpilih.</div>
-    </div></div>`);
+  anSet('anDonut', `<div class="anx-donut-center">
+    ${svg}
+    <div class="anx-legend-under">
+      <span><i style="background:#069E2D"></i>Lolos target <b>${ach}</b></span>
+      <span><i style="background:#FFE3E8"></i>Belum lolos <b>${tot - ach}</b></span>
+    </div>
+    <div class="anx-agent-list">${per}</div>
+    <div class="anx-note" style="text-align:center">${ach} dari ${tot} penilaian sudah mencapai target 90.</div>
+  </div>`);
 }
 
 /* ── DELTA ── */
@@ -1955,9 +1985,9 @@ function anRenderDelta(d, agents) {
     </tr>`;
   }).join('');
   anSet('anDelta', `<table class="anx-tbl"><thead><tr>
-      <th>Agen</th><th>Periode</th><th class="r">GT</th><th class="r">Delta</th><th class="r">Streak</th>
+      <th>Agen</th><th>Periode</th><th class="r">Skor</th><th class="r">Perubahan</th><th class="r">Lolos berturut</th>
     </tr></thead><tbody>${body}</tbody></table>
-    <div class="anx-note">Streak = jumlah periode Achieved berturut-turut sampai periode terbaru.</div>`);
+    <div class="anx-note">"Lolos berturut" = berapa periode berurutan dengan skor 90 atau lebih, sampai periode terbaru.</div>`);
 }
 
 /* ── INSIGHT ── */
