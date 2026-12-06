@@ -283,7 +283,7 @@ input::placeholder{color:var(--g3)}
 .spark-bar{flex:1;border-radius:3px 3px 0 0;min-width:6px;transition:height .5s,opacity .2s}
 
 /* ══════════════ ANALITIK v2 (PARKEE) ══════════════ */
-#panel-analitik{font-family:'Figtree','Inter',sans-serif;padding:0 0 14px}
+#panel-analitik{font-family:'Figtree','Inter',sans-serif;padding-bottom:14px}
 #panel-analitik .anx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
 #panel-analitik .anx-overline{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#919EAB}
 #panel-analitik .anx-title{font-size:27px;font-weight:800;letter-spacing:-.025em;color:#1C252E;line-height:1.15;margin-top:3px}
@@ -384,7 +384,7 @@ input::placeholder{color:var(--g3)}
   .sb-foot{display:none}
   .topbar{padding:0 12px}
   .panel{padding:14px}
-  #panel-analitik{padding:0 0 14px}
+  #panel-analitik{padding-bottom:14px}
   #panel-analitik .anx-title{font-size:22px}
 }
 
@@ -403,7 +403,7 @@ input::placeholder{color:var(--g3)}
 
 #panel-analitik .anx-bar-top b .gl{color:#919EAB;font-weight:500}
 
-#panel-analitik .anx-dhead,#panel-analitik .anx-drow{display:grid;grid-template-columns:minmax(0,1.55fr) 52px 96px 50px;gap:8px;align-items:center}
+#panel-analitik .anx-dhead,#panel-analitik .anx-drow{display:grid;grid-template-columns:minmax(0,1.55fr) 52px 96px 56px;gap:8px;align-items:center}
 #panel-analitik .anx-dhead{font-size:9.4px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#919EAB;padding-bottom:9px;border-bottom:1px solid #F1F4F7}
 #panel-analitik .anx-drow{padding:11px 0;border-bottom:1px solid #F6F8FA}
 #panel-analitik .anx-drow:last-of-type{border-bottom:0}
@@ -616,7 +616,7 @@ input::placeholder{color:var(--g3)}
         <div class="anx-ch">
           <div>
             <h3><span class="anx-num">1</span> Perjalanan Skor Tiap Agen</h3>
-            <p>Tiap titik = satu periode penilaian. Garis makin naik = makin bagus. Garis putus-putus merah = batas target 90.</p>
+            <p>Tiap titik = rata-rata satu kuartal. Garis makin naik = makin bagus. Garis putus-putus merah = batas target 90.</p>
           </div>
           <div class="anx-legend" id="anTrendLegend"></div>
         </div>
@@ -629,7 +629,7 @@ input::placeholder{color:var(--g3)}
         <div class="anx-ch">
           <div>
             <h3><span class="anx-num">2</span> Berapa yang Lolos Target</h3>
-            <p>Satu penilaian dihitung lolos kalau skornya 90 atau lebih.</p>
+            <p>Satu penilaian dihitung lolos kalau skornya 90 atau lebih. Angka dihitung dari kuartal yang dipilih.</p>
           </div>
         </div>
         <div id="anDonut"></div>
@@ -662,7 +662,7 @@ input::placeholder{color:var(--g3)}
         <div class="anx-ch">
           <div>
             <h3><span class="anx-num">5</span> Perubahan Terakhir</h3>
-            <p>Skor periode terbaru dibanding periode sebelumnya.</p>
+            <p>Skor kuartal terbaru dibanding kuartal sebelumnya.</p>
           </div>
         </div>
         <div id="anDelta"></div>
@@ -1744,7 +1744,18 @@ const AN_M = [
   { k:'attendancePct', p:'attendancePoin', l:'Attendance', g:'kehadiran',               max:10, blok:'SQ' }
 ];
 const AN_COL = ['#1C252E','#60C3F9','#F5A623','#069E2D','#CA002A','#7A5AF8'];
-let anRangeVal = 6;
+let anQuarter = 0; // 0 = semua kuartal
+
+function anQ(p) {
+  const v = anPK(p);
+  if (!v) return null;
+  const y = Math.floor(v / 10000), mo = Math.floor((v % 10000) / 100);
+  if (!mo) return null;
+  const q = Math.ceil(mo / 3);
+  return { y, q, key: y * 10 + q };
+}
+function anQLabel(k) { return `Q${k % 10} ${Math.floor(k / 10)}`; }
+function anQShort(k) { return 'Q' + (k % 10); }
 const AN_BLN = { januari:1, februari:2, maret:3, april:4, mei:5, juni:6, juli:7, agustus:8, september:9, oktober:10, november:11, desember:12 };
 
 function anN(v) {
@@ -1773,8 +1784,19 @@ function anTint(v) {
   if (v >= 50) return ['#FFECEF', '#D50023'];
   return ['#FFDCE2', '#B3001F'];
 }
-function anSetRange(v, btn) {
-  anRangeVal = v;
+function anRenderQuarterButtons(qkeys) {
+  const seg = $('anSeg');
+  if (!seg || !qkeys.length) return;
+  const years = [...new Set(qkeys.map(k => Math.floor(k / 10)))];
+  const lbl = k => years.length > 1 ? `${anQShort(k)} '${String(Math.floor(k / 10)).slice(2)}` : anQShort(k);
+  const sig = qkeys.join(',') + '|' + anQuarter;
+  if (seg.dataset.sig === sig) return;
+  seg.dataset.sig = sig;
+  seg.innerHTML = `<button type="button" data-q="0" class="${anQuarter ? '' : 'on'}" onclick="anSetQuarter(0,this)">Semua kuartal</button>` +
+    qkeys.map(k => `<button type="button" data-q="${k}" class="${anQuarter === k ? 'on' : ''}" onclick="anSetQuarter(${k},this)">${lbl(k)}</button>`).join('');
+}
+function anSetQuarter(v, btn) {
+  anQuarter = v;
   document.querySelectorAll('#anSeg button').forEach(b => b.classList.remove('on'));
   if (btn) btn.classList.add('on');
   renderAnalytics();
@@ -1795,12 +1817,11 @@ function anValidate(rows) {
 
 function anScoped() {
   const base = (filtered && filtered.length) ? filtered : kpiData;
-  const lim = anRangeVal;
-  const per = [...new Set(base.map(r => r.periode).filter(Boolean))].sort((a,b) => anPK(a) - anPK(b));
-  const use = lim > 0 ? per.slice(-lim) : per;
-  const set = new Set(use);
-  const d = base.filter(r => !r.periode || set.has(r.periode));
-  return { d, periods: use, agents: [...new Set(d.map(r => r.nama).filter(Boolean))] };
+  const qkeys = [...new Set(base.map(r => (anQ(r.periode) || {}).key).filter(Boolean))].sort((a,b) => a - b);
+  const sel = anQuarter ? qkeys.filter(k => k === anQuarter) : qkeys;
+  const d = base.filter(r => { const q = anQ(r.periode); return q && sel.includes(q.key); });
+  const agents = [...new Set(d.map(r => r.nama).filter(Boolean))];
+  return { d, agents, quarters: sel.length ? sel : qkeys, qkeys, base };
 }
 
 function anMetricAgg(d) {
@@ -1812,15 +1833,27 @@ function anMetricAgg(d) {
 }
 
 /* ── HERO ── */
-function anRenderHero(d, agents, periods) {
+function anRenderHero(d, agents, quarters) {
+  const base = (filtered && filtered.length) ? filtered : kpiData;
   const gts = d.map(r => anN(r.grandTotal)).filter(v => !isNaN(v));
   const avg = anAvg(gts);
   const ach = d.filter(r => computeStatus(r.grandTotal) === 'Achieved').length;
   const rate = d.length ? ach / d.length * 100 : NaN;
 
-  const perAvg = periods.map(p => anAvg(d.filter(r => r.periode === p).map(r => anN(r.grandTotal)).filter(v => !isNaN(v))));
-  const cur = perAvg[perAvg.length - 1], prev = perAvg[perAvg.length - 2];
-  const delta = (!isNaN(cur) && !isNaN(prev)) ? cur - prev : NaN;
+  const qAvgOf = k => anAvg(base.filter(r => (anQ(r.periode) || {}).key === k).map(r => anN(r.grandTotal)).filter(v => !isNaN(v)));
+  const curQ = quarters[quarters.length - 1];
+  const before = [...new Set(base.map(r => (anQ(r.periode) || {}).key).filter(Boolean))].sort((a,b) => a - b).filter(k => k < curQ);
+  const prevQ = before.length ? before[before.length - 1] : null;
+  const curAvg = qAvgOf(curQ), prevAvg = prevQ ? qAvgOf(prevQ) : NaN;
+  const delta = (!isNaN(curAvg) && !isNaN(prevAvg)) ? curAvg - prevAvg : NaN;
+  const num = v => Number(v).toFixed(1).replace('.', ',');
+
+  const arrow = delta > 0 ? '▲' : delta < 0 ? '▼' : '•';
+  const chip = isNaN(delta)
+    ? '<span class="anx-chip">Belum ada kuartal pembanding</span>'
+    : anQuarter
+      ? `<span class="anx-chip ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${arrow} ${num(Math.abs(delta))} poin vs ${anQLabel(prevQ)}</span>`
+      : `<span class="anx-chip ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${anQLabel(curQ)} ${delta > 0 ? 'naik' : delta < 0 ? 'turun' : 'sama'} ${num(Math.abs(delta))} poin dari ${anQLabel(prevQ)}</span>`;
 
   const byA = {};
   d.forEach(r => { const v = anN(r.grandTotal); if (!isNaN(v)) (byA[r.nama] = byA[r.nama] || []).push(v); });
@@ -1829,39 +1862,37 @@ function anRenderHero(d, agents, periods) {
   const weak = agg.slice().sort((a,b) => a.share - b.share)[0];
   const strong = agg.slice().sort((a,b) => b.share - a.share)[0];
 
-  const num = v => Number(v).toFixed(1).replace('.', ',');
-  const chip = isNaN(delta)
-    ? '<span class="anx-chip">Belum ada periode pembanding</span>'
-    : `<span class="anx-chip ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${delta > 0 ? '▲' : delta < 0 ? '▼' : '•'} ${num(Math.abs(delta))} poin dari periode sebelumnya</span>`;
-
   const stat = (lb, vl, ft, color) => `<div class="anx-stat"><div><div class="lb">${lb}</div><div class="vl"${color ? ` style="color:${color}"` : ''}>${vl}</div></div><div class="ft">${ft}</div></div>`;
+  const scope = anQuarter ? anQLabel(curQ) : `Semua kuartal (${quarters.length})`;
 
   anSet('anHero', `
     <div class="anx-score">
-      <div class="lb">Rata-rata Skor Tim</div>
+      <div class="lb">Rata-rata Skor Tim · ${scope}</div>
       <div class="vl">${isNaN(avg) ? '—' : num(avg)}<small>%</small></div>
       <div style="margin-top:8px">${chip}</div>
       <div class="ft" style="margin-top:10px;line-height:1.55">Artinya: dari 100 poin, tim rata-rata dapat <b>${isNaN(avg) ? '—' : num(avg)}</b>. Target minimal <b>90</b>.</div>
-      <div class="ft" style="margin-top:6px;opacity:.75">${d.length} penilaian · ${periods.length} periode</div>
+      <div class="ft" style="margin-top:6px;opacity:.75">${d.length} penilaian · ${agents.length} agen</div>
     </div>
     <div class="anx-stats">
       ${stat('Lolos Target', isNaN(rate) ? '—' : Math.round(rate) + '%', `${ach} dari ${d.length} penilaian dapat skor 90+`, rate >= 50 ? '#069E2D' : '#D50023')}
-      ${stat('Agen Terbaik', ranked.length ? anEsc(ranked[0].n) : '—', ranked.length ? `Rata-rata ${num(ranked[0].avg)}% dari ${ranked[0].c} periode` : 'Belum ada data')}
+      ${stat('Agen Terbaik', ranked.length ? anEsc(ranked[0].n) : '—', ranked.length ? `Rata-rata ${num(ranked[0].avg)}% dari ${ranked[0].c} penilaian` : 'Belum ada data')}
       ${stat('Paling Perlu Dibenahi', weak ? weak.l : '—', weak ? `${num(weak.avg)} dari ${weak.max} poin · kurang ${num(weak.max - weak.avg)} poin` : '—', '#D50023')}
       ${stat('Paling Kuat', strong ? strong.l : '—', strong ? `${num(strong.avg)} dari ${strong.max} poin · ${Math.round(strong.share)}% maksimal` : '—', '#069E2D')}
     </div>`);
 }
 
 /* ── TREN ── */
-function anRenderTrend(d, agents, periods) {
+function anRenderTrend(d, agents, quarters) {
   const el = $('anTrend');
   if (!el) return;
-  if (!periods.length) { el.innerHTML = '<div class="anx-empty">Tidak ada data pada rentang ini.</div>'; anSet('anTrendLegend',''); return; }
-  const W = 800, H = 300, pl = 34, pr = 54, pt = 16, pb = 38;
-  const vals = d.map(r => anN(r.grandTotal)).filter(v => !isNaN(v));
-  let lo = Math.min(80, ...vals);
+  if (!quarters.length) { el.innerHTML = '<div class="anx-empty">Tidak ada data pada rentang ini.</div>'; anSet('anTrendLegend',''); return; }
+  const W = 800, H = 300, pl = 34, pr = 78, pt = 16, pb = 38;
+  const valOf = (a, k) => anAvg(d.filter(r => r.nama === a && (anQ(r.periode) || {}).key === k).map(r => anN(r.grandTotal)).filter(v => !isNaN(v)));
+  const vals = [];
+  agents.forEach(a => quarters.forEach(k => { const v = valOf(a, k); if (!isNaN(v)) vals.push(v); }));
+  let lo = Math.min(80, ...(vals.length ? vals : [80]));
   lo = Math.max(0, Math.floor((lo - 5) / 10) * 10);
-  const x = i => periods.length === 1 ? pl + (W - pl - pr) / 2 : pl + i * (W - pl - pr) / (periods.length - 1);
+  const x = i => quarters.length === 1 ? pl + (W - pl - pr) / 2 : pl + i * (W - pl - pr) / (quarters.length - 1);
   const y = v => pt + (100 - v) * (H - pt - pb) / (100 - lo);
 
   let grid = '';
@@ -1871,19 +1902,15 @@ function anRenderTrend(d, agents, periods) {
          +  `<text x="${pl-7}" y="${(+yy+3.2).toFixed(1)}" text-anchor="end" font-size="9" font-weight="600" fill="#B8C2CC">${v}</text>`;
   }
   const target = `<line x1="${pl}" y1="${y(90).toFixed(1)}" x2="${W-pr}" y2="${y(90).toFixed(1)}" stroke="#CA002A" stroke-dasharray="4 4" stroke-width="1.2" opacity=".55"/>`;
-  const xlabels = periods.map((p,i) => `<text x="${x(i).toFixed(1)}" y="${H-pb+19}" text-anchor="middle" font-size="10" font-weight="600" fill="#919EAB">${anShort(p)}</text>`).join('');
+  const xlabels = quarters.map((k,i) => `<text x="${x(i).toFixed(1)}" y="${H-pb+19}" text-anchor="middle" font-size="10" font-weight="700" fill="#919EAB">${anQShort(k)}</text>`).join('');
 
   let series = '';
   agents.forEach((a, ai) => {
     const col = AN_COL[ai % AN_COL.length];
-    const pts = periods.map((p,i) => {
-      const r = d.find(z => z.nama === a && z.periode === p);
-      const v = r ? anN(r.grandTotal) : NaN;
-      return isNaN(v) ? null : { x: x(i), y: y(v), v, i };
-    }).filter(Boolean);
+    const pts = quarters.map((k,i) => { const v = valOf(a, k); return isNaN(v) ? null : { x: x(i), y: y(v), v, k }; }).filter(Boolean);
     if (!pts.length) return;
-    if (pts.length > 1) series += `<polyline points="${pts.map(p => p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    series += pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="#fff" stroke="${col}" stroke-width="2"><title>${anEsc(a)} · ${anEsc(periods[p.i])} · ${p.v}%</title></circle>`).join('');
+    if (pts.length > 1) series += `<polyline points="${pts.map(p => p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    series += pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="#fff" stroke="${col}" stroke-width="2.2"><title>${anEsc(a)} · ${anQLabel(p.k)} · ${p.v.toFixed(1)}%</title></circle>`).join('');
     const last = pts[pts.length-1];
     series += `<text x="${(last.x + 7).toFixed(1)}" y="${(last.y + 3.4).toFixed(1)}" font-size="10" font-weight="700" fill="${col}">${last.v.toFixed(0)}%</text>`;
   });
@@ -1976,42 +2003,44 @@ function anRenderDonut(d, agents) {
 }
 
 /* ── DELTA ── */
-function anRenderDelta(d, agents) {
+function anRenderDelta(d, agents, quarters) {
+  const base = (filtered && filtered.length) ? filtered : kpiData;
+  const keys = [...new Set(base.map(r => (anQ(r.periode) || {}).key).filter(Boolean))].sort((a,b) => a - b);
+  const curQ = quarters[quarters.length - 1];
+  const prevQ = keys.filter(k => k < curQ).pop() || null;
+  const avgQ = (a, k) => anAvg(base.filter(r => r.nama === a && (anQ(r.periode) || {}).key === k).map(r => anN(r.grandTotal)).filter(v => !isNaN(v)));
   const rows = agents.map(a => {
-    const rs = d.filter(r => r.nama === a).sort((x,y) => anPK(x.periode) - anPK(y.periode));
-    const last = rs[rs.length - 1], prev = rs[rs.length - 2];
-    const lv = last ? anN(last.grandTotal) : NaN;
-    const pv = prev ? anN(prev.grandTotal) : NaN;
+    const lv = avgQ(a, curQ), pv = prevQ ? avgQ(a, prevQ) : NaN;
     let streak = 0;
-    for (let i = rs.length - 1; i >= 0; i--) { if (computeStatus(rs[i].grandTotal) === 'Achieved') streak++; else break; }
-    return { a, last, lv, pv, delta: (!isNaN(lv) && !isNaN(pv)) ? lv - pv : NaN, streak };
+    const startI = keys.indexOf(curQ);
+    for (let i = startI; i >= 0; i--) { const v = avgQ(a, keys[i]); if (!isNaN(v) && v >= 90) streak++; else break; }
+    return { a, lv, pv, delta: (!isNaN(lv) && !isNaN(pv)) ? lv - pv : NaN, streak };
   }).sort((x,y) => (isNaN(y.delta) ? -999 : y.delta) - (isNaN(x.delta) ? -999 : x.delta));
   if (!rows.length) { anSet('anDelta','<div class="anx-empty">Tidak ada data.</div>'); return; }
 
   const body = rows.map(r => {
     const cls = isNaN(r.delta) ? 'flat' : r.delta > 0 ? 'up' : r.delta < 0 ? 'down' : 'flat';
     const txt = isNaN(r.delta) ? '—' : (r.delta > 0 ? '+' : '') + r.delta.toFixed(1).replace('.', ',');
-    const per = r.last ? r.last.periode : '—';
     return `<div class="anx-drow">
-      <div class="anx-dcell" title="${anEsc(per)}"><b>${anEsc(r.a)}</b><small>${anEsc(per)}</small></div>
+      <div class="anx-dcell"><b>${anEsc(r.a)}</b><small>${anQLabel(curQ)}${prevQ ? ' vs ' + anQLabel(prevQ) : ''}</small></div>
       <div class="r val">${isNaN(r.lv) ? '—' : Math.round(r.lv) + '%'}</div>
       <div class="r"><span class="anx-delta ${cls}">${txt}</span></div>
       <div class="r stk">${r.streak ? r.streak + '×' : '—'}</div>
     </div>`;
   }).join('');
 
-  const lastP = rows.map(r => anN(r.lv)).filter(v => !isNaN(v));
-  const avgLast = lastP.length ? lastP.reduce((a,b) => a + b, 0) / lastP.length : NaN;
+  const lvAll = rows.map(r => anN(r.lv)).filter(v => !isNaN(v));
+  const avgLast = lvAll.length ? lvAll.reduce((a,b) => a + b, 0) / lvAll.length : NaN;
   const lolosLast = rows.filter(r => !isNaN(r.lv) && r.lv >= 90).length;
 
   anSet('anDelta', `<div class="anx-dhead">
       <span>Agen</span><span class="r">Skor</span><span class="r">Perubahan</span><span class="r">Lolos</span>
     </div>${body}
-    <div class="anx-summary">Periode terbaru: rata-rata <b>${isNaN(avgLast) ? '—' : avgLast.toFixed(1).replace('.', ',') + '%'}</b> · <b>${lolosLast}</b> dari ${rows.length} agen sudah di atas 90. "Lolos" = berapa periode berurutan dengan skor 90+.</div>`);
+    <div class="anx-summary">${anQLabel(curQ)}: rata-rata <b>${isNaN(avgLast) ? '—' : avgLast.toFixed(1).replace('.', ',') + '%'}</b> · <b>${lolosLast}</b> dari ${rows.length} agen di atas 90. "Lolos" = jumlah kuartal berurutan dengan skor 90+.</div>`);
 }
 
 /* ── INSIGHT ── */
-function anRenderInsight(d, agents) {
+function anRenderInsight(d, agents, quarters) {
   const gts = d.map(r => anN(r.grandTotal)).filter(v => !isNaN(v));
   const avg = anAvg(gts);
   const ach = d.filter(r => computeStatus(r.grandTotal) === 'Achieved').length;
@@ -2022,10 +2051,13 @@ function anRenderInsight(d, agents) {
   const weak = agg.slice().sort((a,b) => a.share - b.share)[0];
   const strong = agg.slice().sort((a,b) => b.share - a.share)[0];
   const issues = anValidate(d);
+  const base = (filtered && filtered.length) ? filtered : kpiData;
+  const allQ = [...new Set(base.map(r => (anQ(r.periode) || {}).key).filter(Boolean))].sort((a,b) => a - b);
+  const curQ = quarters[quarters.length - 1];
+  const prevQ = allQ.filter(k => k < curQ).pop() || null;
+  const avgQA = (a, k) => anAvg(base.filter(r => r.nama === a && (anQ(r.periode) || {}).key === k).map(r => anN(r.grandTotal)).filter(v => !isNaN(v)));
   const deltas = agents.map(a => {
-    const rs = d.filter(r => r.nama === a).sort((x,y) => anPK(x.periode) - anPK(y.periode));
-    const lv = rs.length ? anN(rs[rs.length-1].grandTotal) : NaN;
-    const pv = rs.length > 1 ? anN(rs[rs.length-2].grandTotal) : NaN;
+    const lv = avgQA(a, curQ), pv = prevQ ? avgQA(a, prevQ) : NaN;
     return { a, d: (!isNaN(lv) && !isNaN(pv)) ? lv - pv : NaN };
   }).filter(x => !isNaN(x.d)).sort((x,y) => y.d - x.d);
 
@@ -2034,9 +2066,9 @@ function anRenderInsight(d, agents) {
   if (ranked.length) ins.push(li('cup-star', '#F5A623', `<b>${anEsc(ranked[0].n)}</b> memimpin dengan rata-rata <b>${ranked[0].avg.toFixed(1)}%</b>${ranked.length > 1 ? `, ${anEsc(ranked[ranked.length-1].n)} di posisi terakhir (${ranked[ranked.length-1].avg.toFixed(1)}%).` : '.'}`));
   if (weak) ins.push(li('danger-triangle', '#D50023', `Titik paling bocor: <b>${weak.l}</b> — ${weak.avg.toFixed(1)} dari ${weak.max} (${Math.round(weak.share)}%). Perbaikan penuh menambah <b>+${(weak.max - weak.avg).toFixed(1)} poin</b>.`));
   if (strong) ins.push(li('star', '#069E2D', `Kekuatan utama: <b>${strong.l}</b> dengan capaian ${Math.round(strong.share)}% dari bobot.`));
-  if (deltas.length && deltas[0].d > 0) ins.push(li('arrow-up', '#069E2D', `<b>${anEsc(deltas[0].a)}</b> naik <b>+${deltas[0].d.toFixed(1)} pts</b> dibanding periode sebelumnya.`));
-  if (deltas.length && deltas[deltas.length-1].d < 0) ins.push(li('arrow-down', '#D50023', `<b>${anEsc(deltas[deltas.length-1].a)}</b> turun <b>${deltas[deltas.length-1].d.toFixed(1)} pts</b> — cek absensi, QA, atau CSAT.`));
-  ins.push(li('check-circle', '#069E2D', `<b>${ach}/${d.length}</b> entri Achieved (${d.length ? Math.round(ach/d.length*100) : 0}%), rata-rata <b>${isNaN(avg) ? '—' : avg.toFixed(1) + '%'}</b>.`));
+  if (deltas.length && deltas[0].d > 0) ins.push(li('arrow-up', '#069E2D', `<b>${anEsc(deltas[0].a)}</b> naik <b>+${deltas[0].d.toFixed(1).replace('.', ',')} poin</b> dibanding kuartal sebelumnya.`));
+  if (deltas.length && deltas[deltas.length-1].d < 0) ins.push(li('arrow-down', '#D50023', `<b>${anEsc(deltas[deltas.length-1].a)}</b> turun <b>${deltas[deltas.length-1].d.toFixed(1).replace('.', ',')} poin</b> — cek absensi, QA, atau CSAT.`));
+  ins.push(li('check-circle', '#069E2D', `<b>${ach}/${d.length}</b> penilaian lolos target (${d.length ? Math.round(ach/d.length*100) : 0}%), rata-rata <b>${isNaN(avg) ? '—' : avg.toFixed(1) + '%'}</b>.`));
   ins.push(issues.length
     ? li('shield-warning', '#B26B00', `<b>${issues.length} sel</b> % kontribusi tidak cocok dengan poin — lihat panel Validasi.`)
     : li('shield-check', '#069E2D', `Seluruh % kontribusi konsisten dengan poin pada rentang ini.`));
@@ -2103,23 +2135,27 @@ function anRenderFormula() {
 
 function renderAnalytics() {
   if (!$('anHero')) return;
-  const { d, agents, periods } = anScoped();
-  if ($('anScope')) $('anScope').textContent = `${d.length} entri · ${periods.length} periode · ${agents.length} agen`;
+  const { d, agents, quarters, qkeys } = anScoped();
+  anRenderQuarterButtons(qkeys);
+  const scope = $('anScope');
+  if (scope) scope.textContent = anQuarter
+    ? `${d.length} penilaian · ${anQLabel(anQuarter)} · ${agents.length} agen`
+    : `${d.length} penilaian · ${qkeys.length} kuartal · ${agents.length} agen`;
   if (!d.length) {
     ['anHero','anTrend','anContrib','anHeat','anDonut','anDelta','anInsight','anValidasi','anFormula']
-      .forEach(id => anSet(id, '<div class="anx-empty">Tidak ada data pada filter/rentang ini.</div>'));
+      .forEach(id => anSet(id, '<div class="anx-empty">Tidak ada data pada filter/kuartal ini.</div>'));
     return;
   }
-  anRenderHero(d, agents, periods);
-  anRenderTrend(d, agents, periods);
+  anRenderHero(d, agents, quarters);
+  anRenderTrend(d, agents, quarters);
   anRenderContrib(d);
   anRenderHeat(d, agents);
   anRenderDonut(d, agents);
-  anRenderDelta(d, agents);
-  anRenderInsight(d, agents);
+  anRenderDelta(d, agents, quarters);
+  anRenderInsight(d, agents, quarters);
   anRenderValidasi(d);
   anRenderFormula();
-  const b = $('sbBadgeAnalitik'); if (b) b.textContent = periods.length;
+  const b = $('sbBadgeAnalitik'); if (b) b.textContent = qkeys.length;
 }
 
 /* ═══════════════════
