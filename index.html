@@ -280,6 +280,54 @@ input::placeholder{color:var(--g3)}
 .recalc-note{background:var(--ok1);border:1px solid rgba(34,197,94,.3);border-radius:var(--r);padding:8px 12px;font-size:11.5px;color:var(--ok7);margin-bottom:12px;display:flex;align-items:center;gap:6px}
 .sparkline{display:flex;align-items:flex-end;gap:3px;height:32px}
 .spark-bar{flex:1;border-radius:3px 3px 0 0;min-width:6px;transition:height .5s,opacity .2s}
+
+/* ══════════════ ANALITIK ══════════════ */
+#panel-analitik{padding-bottom:72px}
+.an-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.an-kpi{background:var(--w);border:1px solid var(--g2);border-radius:var(--rl);padding:14px 16px;box-shadow:var(--sh0)}
+.an-kpi-label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g4);margin-bottom:6px}
+.an-kpi-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;line-height:1.15;color:var(--g9)}
+.an-kpi-sub{font-size:11px;color:var(--g5);margin-top:5px;line-height:1.35}
+.an-grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.an-grid2b{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.an-card{background:var(--w);border:1px solid var(--g2);border-radius:var(--rl);box-shadow:var(--sh0);overflow:hidden}
+.an-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--g1);flex-wrap:wrap}
+.an-card-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;color:var(--g9)}
+.an-card-sub{font-size:10.8px;color:var(--g4);margin-top:3px;line-height:1.4}
+.an-card-body{padding:16px}
+.an-legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11.2px;color:var(--g6);align-items:center}
+.an-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.an-bar-row{display:grid;grid-template-columns:104px 1fr 74px;align-items:center;gap:10px;margin-bottom:9px;font-size:11.5px}
+.an-bar-row:last-child{margin-bottom:0}
+.an-bar-track{height:15px;background:var(--g1);border-radius:6px;overflow:hidden}
+.an-bar-fill{height:100%;border-radius:6px;transition:width .5s}
+.an-heat{width:100%;border-collapse:separate;border-spacing:4px;font-size:11px}
+.an-heat th{font-size:9.5px;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:.05em;padding:2px 4px;text-align:center;line-height:1.3}
+.an-heat th small{display:block;font-size:8.8px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--g4);opacity:.85}
+.an-heat td{padding:8px 6px;text-align:center;border-radius:7px;font-weight:700;white-space:nowrap}
+.an-heat td:first-child,.an-heat th:first-child{text-align:left;color:var(--g7);font-weight:600;background:transparent;white-space:normal;min-width:96px}
+.an-heat td:first-child{font-size:11.5px}
+.an-heat td small{font-size:8.8px;font-weight:500;opacity:.8}
+.an-foot{font-size:10.5px;color:var(--g4);margin-top:9px;line-height:1.45}
+.an-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.an-tbl th{text-align:left;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--g4);padding:0 8px 7px}
+.an-tbl td{padding:7px 8px;border-top:1px solid var(--g1);color:var(--g7)}
+.an-tbl tr:first-child td{border-top:none}
+.an-up{color:var(--ok7);font-weight:700}
+.an-down{color:var(--err7);font-weight:700}
+.an-flat{color:var(--g5);font-weight:700}
+.an-ins{list-style:none;display:flex;flex-direction:column;gap:9px}
+.an-ins li{display:flex;gap:9px;font-size:11.8px;line-height:1.5;color:var(--g7);background:var(--g0);border:1px solid var(--g1);border-radius:9px;padding:9px 11px}
+.an-ins li b{color:var(--g9)}
+.an-ins .ic{flex-shrink:0;font-size:13px}
+.an-val-wrap{max-height:290px;overflow:auto;border:1px solid var(--g1);border-radius:10px}
+.an-formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.an-formula-box{background:var(--g0);border:1px solid var(--g1);border-radius:10px;padding:11px 13px}
+.an-formula-box h4{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--g5);margin-bottom:6px}
+.an-formula-box p{font-size:11.3px;line-height:1.55;color:var(--g6)}
+.an-formula-box code{background:var(--w);border:1px solid var(--g2);border-radius:5px;padding:1px 5px;font-size:10.6px;color:var(--b7);font-weight:600}
+@media(max-width:1000px){.an-grid2,.an-grid2b{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -299,6 +347,7 @@ input::placeholder{color:var(--g3)}
     <div class="sb-group">Dashboard</div>
     <button class="sb-link on" onclick="switchTab('overview',this)"><div class="sb-ic">🏠</div>Overview<span class="sb-badge" id="sbBadgeTotal">0</span></button>
     <button class="sb-link" onclick="switchTab('per-agen',this)"><div class="sb-ic">👥</div>Per Agen<span class="sb-badge" id="sbBadgeAgen">0</span></button>
+    <button class="sb-link" onclick="switchTab('analitik',this)"><div class="sb-ic">📈</div>Analitik<span class="sb-badge" id="sbBadgeAnalitik">0</span></button>
     <button class="sb-link" onclick="switchTab('detail',this)"><div class="sb-ic">📋</div>Detail Data</button>
     <div class="sb-group" style="margin-top:18px">Sistem</div>
     <button class="sb-link" onclick="switchTab('kelola',this)"><div class="sb-ic">⚙️</div>Kelola Data</button>
@@ -450,6 +499,93 @@ input::placeholder{color:var(--g3)}
   <div class="panel" id="panel-per-agen">
     <div class="ph"><div class="ph-left"><div class="ph-title">Performa Per Agen</div><div class="ph-sub">Ringkasan KPI dan tren performa tiap individu agen CS</div></div></div>
     <div class="agent-grid" id="agentGrid"></div>
+  </div>
+
+
+  <!-- ANALITIK -->
+  <div class="panel" id="panel-analitik">
+    <div class="ph">
+      <div class="ph-left">
+        <div class="ph-title">Analitik Performa</div>
+        <div class="ph-sub">Analisis turunan dari data KPI yang sedang terfilter: tren antar periode, kontribusi tiap metrik, sebaran status, dan validasi input manual (% kontribusi vs poin).</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-title">📈 Rentang Analitik</span>
+      <div class="filter-sep"></div>
+      <select class="fsel" id="anRange" onchange="renderAnalytics()" style="min-width:170px">
+        <option value="3">3 periode terakhir</option>
+        <option value="6" selected>6 periode terakhir</option>
+        <option value="12">12 periode terakhir</option>
+        <option value="0">Semua periode</option>
+      </select>
+      <span style="font-size:11px;color:var(--g4);margin-left:auto" id="anScope">—</span>
+    </div>
+
+    <div class="an-kpis" id="anKpis"></div>
+
+    <div class="an-grid2">
+      <div class="an-card">
+        <div class="an-card-head">
+          <div><div class="an-card-title">📉 Tren Grand Total per Periode</div><div class="an-card-sub">Garis putus-putus merah = target 90% · hover titik untuk lihat skor</div></div>
+          <div class="an-legend" id="anTrendLegend"></div>
+        </div>
+        <div class="an-card-body" id="anTrend"></div>
+      </div>
+      <div class="an-card">
+        <div class="an-card-head">
+          <div><div class="an-card-title">🎯 Kontribusi Metrik vs Bobot</div><div class="an-card-sub">Rata-rata % kontribusi dibanding bobot maksimum tiap metrik</div></div>
+        </div>
+        <div class="an-card-body" id="anContrib"></div>
+      </div>
+    </div>
+
+    <div class="an-grid2b">
+      <div class="an-card">
+        <div class="an-card-head">
+          <div><div class="an-card-title">🧭 Peta Kekuatan Agen</div><div class="an-card-sub">Warna = capaian tiap metrik terhadap bobot maks</div></div>
+        </div>
+        <div class="an-card-body" id="anHeat"></div>
+      </div>
+      <div class="an-card">
+        <div class="an-card-head">
+          <div><div class="an-card-title">🍩 Sebaran Status</div><div class="an-card-sub">Proporsi entri Achieved vs Not Achieved</div></div>
+        </div>
+        <div class="an-card-body" id="anDonut"></div>
+      </div>
+    </div>
+
+    <div class="an-grid2b">
+      <div class="an-card">
+        <div class="an-card-head">
+          <div><div class="an-card-title">📊 Perubahan Periode Terakhir</div><div class="an-card-sub">Grand Total periode terbaru vs periode sebelumnya</div></div>
+        </div>
+        <div class="an-card-body" id="anDelta"></div>
+      </div>
+      <div class="an-card">
+        <div class="an-card-head">
+          <div><div class="an-card-title">💡 Insight Otomatis</div><div class="an-card-sub">Dihasilkan dari data pada rentang terpilih</div></div>
+        </div>
+        <div class="an-card-body" id="anInsight"></div>
+      </div>
+    </div>
+
+    <div class="an-card" style="margin-top:14px">
+      <div class="an-card-head">
+        <div>
+          <div class="an-card-title">🔍 Validasi Input Manual — % Kontribusi vs Poin</div>
+          <div class="an-card-sub">Aturan: % kontribusi = Poin × (bobot ÷ 5) → FR SLA 5%/poin · Res. Time 4%/poin · FCR 2%/poin · CSAT 4%/poin · QA 3%/poin · Attendance 2%/poin</div>
+        </div>
+        <span class="badge" id="anValBadge">—</span>
+      </div>
+      <div class="an-card-body" id="anValidasi"></div>
+    </div>
+
+    <div class="an-card" style="margin-top:14px">
+      <div class="an-card-head"><div><div class="an-card-title">📐 Formula &amp; Ambang Penilaian</div><div class="an-card-sub">Rujukan cepat biar input manual konsisten</div></div></div>
+      <div class="an-card-body" id="anFormula"></div>
+    </div>
   </div>
 
   <!-- DETAIL -->
@@ -1411,7 +1547,7 @@ function exportCSV() {
 /* ═══════════════════
    TABS
    ═══════════════════ */
-const TITLES = { overview: 'Overview', 'per-agen': 'Per Agen', detail: 'Detail Data', kelola: 'Kelola Data' };
+const TITLES = { overview: 'Overview', 'per-agen': 'Per Agen', analitik: 'Analitik', detail: 'Detail Data', kelola: 'Kelola Data' };
 function switchTab(id, el) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
   document.querySelectorAll('.sb-link').forEach(b => b.classList.remove('on'));
@@ -1419,10 +1555,11 @@ function switchTab(id, el) {
   if (el) el.classList.add('on');
   $('tbTitle').textContent = TITLES[id] || id;
   if (id === 'per-agen') renderAgents();
+  if (id === 'analitik') renderAnalytics();
   if (id === 'detail') renderDetail();
 }
 
-function renderAll() { updateStats(); renderKPIBreakdown(); renderBest(); renderOvTable(); }
+function renderAll() { updateStats(); renderKPIBreakdown(); renderBest(); renderOvTable(); renderAnalytics(); }
 function refreshAll() { populateFilters(); buildFiltered(); renderAll(); }
 
 /* ═══════════════════
@@ -1448,6 +1585,385 @@ function updateStorageStatus() {
     const statusSpan = txt ? txt.querySelector('span') : null;
     if (statusSpan) statusSpan.textContent = 'Storage Error';
   }
+}
+
+
+/* ═══════════════════
+   ANALITIK
+   ═══════════════════ */
+const AN_M = [
+  { k:'frSLAPct',      p:'frSLAPoin',      l:'FR SLA',     max:25, blok:'SL' },
+  { k:'resTimePct',    p:'resTimePoin',    l:'Res. Time',  max:20, blok:'SL' },
+  { k:'fcrPct',        p:'fcrPoin',        l:'FCR',        max:10, blok:'SL' },
+  { k:'csatPct',       p:'csatPoin',       l:'CSAT',       max:20, blok:'SQ' },
+  { k:'qaPct',         p:'qaPoin',         l:'QA Score',   max:15, blok:'SQ' },
+  { k:'attendancePct', p:'attendancePoin', l:'Attendance', max:10, blok:'SQ' }
+];
+const AN_COL = ['#2563eb','#16a34a','#d97706','#7c3aed','#0891b2','#be185d','#65a30d','#dc2626'];
+const AN_BLN = { januari:1, februari:2, maret:3, april:4, mei:5, juni:6, juli:7, agustus:8, september:9, oktober:10, november:11, desember:12 };
+
+function anN(v) {
+  if (v === null || v === undefined || v === '') return NaN;
+  const n = parseFloat(String(v).replace('%','').replace(',','.').trim());
+  return isNaN(n) ? NaN : n;
+}
+function anPK(p) {
+  const m = String(p || '').toLowerCase().match(/(\d{1,2})\s+([a-z]+)[^\d]*(\d{4})/);
+  if (!m) return 0;
+  return (+m[3]) * 10000 + (AN_BLN[m[2]] || 0) * 100 + (+m[1]);
+}
+function anShort(p) {
+  const m = String(p || '').match(/^(\d{1,2})\s+([A-Za-z]+)/);
+  if (!m) return p;
+  return m[1] + ' ' + m[2].slice(0,3);
+}
+function anAvg(a) { return a.length ? a.reduce((x,y) => x + y, 0) / a.length : NaN; }
+function anColor(v) {
+  if (isNaN(v)) return ['#f1f5f9','#94a3b8'];
+  if (v >= 90) return ['#dcfce7','#15803d'];
+  if (v >= 75) return ['#fef3c7','#b45309'];
+  if (v >= 50) return ['#fee2e2','#b91c1c'];
+  return ['#fecaca','#7f1d1d'];
+}
+function anEsc(v) { return String(v === undefined || v === null ? '' : v).replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+function anSet(id, html) { const el = $(id); if (el) el.innerHTML = html; }
+
+/** Validasi: % kontribusi harus = poin x (bobot/5) */
+function anValidate(rows) {
+  const out = [];
+  rows.forEach(r => {
+    AN_M.forEach(m => {
+      const poin = anN(r[m.p]), pct = anN(r[m.k]);
+      if (isNaN(poin) || isNaN(pct)) return;
+      const exp = poin * (m.max / 5);
+      const diff = pct - exp;
+      if (Math.abs(diff) > 0.011) out.push({ nama:r.nama, periode:r.periode, m:m.l, poin, pct, exp, diff });
+    });
+  });
+  return out;
+}
+
+function anScoped() {
+  const base = (filtered && filtered.length) ? filtered : kpiData;
+  const lim = parseInt(($('anRange') && $('anRange').value) || '6', 10);
+  const per = [...new Set(base.map(r => r.periode).filter(Boolean))].sort((a,b) => anPK(a) - anPK(b));
+  const use = lim > 0 ? per.slice(-lim) : per;
+  const set = new Set(use);
+  const d = base.filter(r => !r.periode || set.has(r.periode));
+  return { d, periods: use, agents: [...new Set(d.map(r => r.nama).filter(Boolean))] };
+}
+
+function anRenderKpis(d) {
+  const gts = d.map(r => anN(r.grandTotal)).filter(v => !isNaN(v));
+  const avg = anAvg(gts);
+  const ach = d.filter(r => computeStatus(r.grandTotal) === 'Achieved').length;
+  const byA = {};
+  d.forEach(r => {
+    const v = anN(r.grandTotal);
+    if (isNaN(v)) return;
+    (byA[r.nama] = byA[r.nama] || []).push(v);
+  });
+  const ranked = Object.entries(byA).map(([n,v]) => ({ n, avg: anAvg(v), c:v.length })).sort((a,b) => b.avg - a.avg);
+  const best = ranked[0], worst = ranked[ranked.length - 1];
+  const metricAgg = AN_M.map(m => {
+    const v = d.map(r => anN(r[m.k])).filter(x => !isNaN(x));
+    return { ...m, avg: anAvg(v), share: (anAvg(v) / m.max) * 100 };
+  }).filter(x => !isNaN(x.avg));
+  const weak = metricAgg.slice().sort((a,b) => a.share - b.share)[0];
+  const strong = metricAgg.slice().sort((a,b) => b.share - a.share)[0];
+  const pot = weak ? (weak.max - weak.avg) : 0;
+
+  const card = (label, val, sub, color) => `<div class="an-kpi"><div class="an-kpi-label">${label}</div>
+    <div class="an-kpi-val"${color ? ` style="color:${color}"` : ''}>${val}</div><div class="an-kpi-sub">${sub}</div></div>`;
+
+  anSet('anKpis',
+    card('Avg Grand Total', isNaN(avg) ? '—' : avg.toFixed(1) + '%', `Target 90% · ${isNaN(avg) ? '—' : (avg >= 90 ? 'di atas target +' + (avg-90).toFixed(1) : 'kurang ' + (90-avg).toFixed(1)) + ' poin'}`, avg >= 90 ? 'var(--ok7)' : 'var(--err7)') +
+    card('Achieved Rate', d.length ? Math.round(ach / d.length * 100) + '%' : '—', `${ach} dari ${d.length} entri · Grand Total ≥ 90`, ach / (d.length||1) >= 0.5 ? 'var(--ok7)' : 'var(--err7)') +
+    card('Agen Terbaik', best ? best.n : '—', best ? `Avg ${best.avg.toFixed(1)}% · ${best.c} periode` : 'Belum ada data') +
+    card('Metrik Terlemah', weak ? weak.l : '—', weak ? `Rata-rata ${weak.avg.toFixed(1)}/${weak.max} · potensi +${pot.toFixed(1)} poin` : '—', 'var(--err7)') +
+    card('Metrik Terkuat', strong ? strong.l : '—', strong ? `Rata-rata ${strong.avg.toFixed(1)}/${strong.max} (${Math.round(strong.share)}% bobot)` : '—', 'var(--ok7)') +
+    card('Cakupan Data', `${(d.length)} entri`, `${anScoped().periods.length} periode · ${anScoped().agents.length} agen${worst && ranked.length > 1 ? ' · terendah ' + worst.n : ''}`)
+  );
+}
+
+function anRenderTrend(d, agents, periods) {
+  const el = $('anTrend');
+  if (!el) return;
+  if (!periods.length) { el.innerHTML = '<div class="an-foot">Tidak ada data pada rentang ini.</div>'; anSet('anTrendLegend',''); return; }
+  const W = 780, H = 286, pl = 40, pr = 16, pt = 18, pb = 42;
+  const vals = d.map(r => anN(r.grandTotal)).filter(v => !isNaN(v));
+  let lo = Math.min(80, ...vals);
+  lo = Math.max(0, Math.floor((lo - 5) / 10) * 10);
+  const x = i => periods.length === 1 ? pl + (W - pl - pr) / 2 : pl + i * (W - pl - pr) / (periods.length - 1);
+  const y = v => pt + (100 - v) * (H - pt - pb) / (100 - lo);
+  let grid = '';
+  for (let v = lo; v <= 100; v += 10) {
+    grid += `<line x1="${pl}" y1="${y(v).toFixed(1)}" x2="${W-pr}" y2="${y(v).toFixed(1)}" stroke="#eef2f7"/>`
+         +  `<text x="${pl-8}" y="${(y(v)+3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#94a3b8">${v}</text>`;
+  }
+  const target = `<line x1="${pl}" y1="${y(90).toFixed(1)}" x2="${W-pr}" y2="${y(90).toFixed(1)}" stroke="#ef4444" stroke-dasharray="5 4" stroke-width="1.3"/>`
+    + `<text x="${W-pr}" y="${(y(90)-6).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="700" fill="#ef4444">target 90%</text>`;
+  const xlabels = periods.map((p,i) => `<text x="${x(i).toFixed(1)}" y="${H-pb+20}" text-anchor="middle" font-size="9.5" fill="#64748b">${anShort(p)}</text>`).join('');
+  let series = '';
+  agents.forEach((a, ai) => {
+    const col = AN_COL[ai % AN_COL.length];
+    const pts = periods.map((p,i) => {
+      const r = d.find(z => z.nama === a && z.periode === p);
+      const v = r ? anN(r.grandTotal) : NaN;
+      return isNaN(v) ? null : { x: x(i), y: y(v), v };
+    }).filter(Boolean);
+    if (!pts.length) return;
+    if (pts.length > 1) series += `<polyline points="${pts.map(p => p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    series += pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="#fff" stroke="${col}" stroke-width="2.2"><title>${anEsc(a)} · ${anShort(periods[pts.indexOf(p)])} · ${p.v}%</title></circle>`).join('');
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${grid}${target}${xlabels}${series}</svg>`;
+  anSet('anTrendLegend', agents.map((a,ai) => `<span><i style="background:${AN_COL[ai % AN_COL.length]}"></i>${anEsc(a)}</span>`).join(''));
+}
+
+function anRenderContrib(d) {
+  const rows = AN_M.map(m => {
+    const v = d.map(r => anN(r[m.k])).filter(x => !isNaN(x));
+    return { ...m, avg: anAvg(v) };
+  });
+  const tot = rows.reduce((s,r) => s + (isNaN(r.avg) ? 0 : r.avg), 0);
+  const html = rows.map(r => {
+    if (isNaN(r.avg)) return '';
+    const w = Math.min(100, r.avg / r.max * 100);
+    const col = w >= 90 ? 'var(--ok5)' : w >= 75 ? 'var(--warn5)' : 'var(--err5)';
+    return `<div class="an-bar-row">
+      <span style="color:var(--g6);font-weight:600">${r.l}<span style="color:var(--g4);font-weight:400"> · ${r.max}</span></span>
+      <div class="an-bar-track" title="${r.l}: ${r.avg.toFixed(1)} dari ${r.max} (${Math.round(w)}%)"><div class="an-bar-fill" style="width:${w.toFixed(1)}%;background:${col}"></div></div>
+      <span style="text-align:right;color:var(--g5)"><strong style="color:var(--g9)">${r.avg.toFixed(1)}</strong> (${Math.round(w)}%)</span>
+    </div>`;
+  }).join('');
+  anSet('anContrib', html + `<div class="an-foot">Total rata-rata = <strong style="color:var(--g7)">${tot.toFixed(1)} / 100</strong> → ${tot >= 90 ? 'memenuhi target' : 'masih kurang ' + (90 - tot).toFixed(1) + ' poin dari target'}. Bobot: SL 55 (FR SLA 25 · ResTime 20 · FCR 10), SQ 45 (CSAT 20 · QA 15 · Attendance 10).</div>`);
+}
+
+function anRenderHeat(d, agents) {
+  if (!agents.length) { anSet('anHeat','<div class="an-foot">Tidak ada data.</div>'); return; }
+  const head = '<tr><th>Agen</th>' + AN_M.map(m => `<th>${m.l}<small>maks ${m.max}</small></th>`).join('') + '<th>Avg GT</th></tr>';
+  const body = agents.map(a => {
+    const rs = d.filter(r => r.nama === a);
+    const cells = AN_M.map(m => {
+      const avg = anAvg(rs.map(r => anN(r[m.k])).filter(v => !isNaN(v)));
+      const share = avg / m.max * 100;
+      const [bg, fg] = anColor(share);
+      return `<td style="background:${bg};color:${fg}" title="${anEsc(m.l)}: ${isNaN(avg)?'—':avg.toFixed(2)} dari ${m.max}">${isNaN(avg) ? '—' : avg.toFixed(1)}<small> (${Math.round(share)}%)</small></td>`;
+    }).join('');
+    const gts = rs.map(r => anN(r.grandTotal)).filter(v => !isNaN(v));
+    const gt = anAvg(gts);
+    return `<tr><td>${anEsc(a)}</td>${cells}<td style="background:var(--g1);color:var(--g7)">${isNaN(gt) ? '—' : gt.toFixed(1) + '%'}</td></tr>`;
+  }).join('');
+  anSet('anHeat', `<div style="overflow-x:auto"><table class="an-heat">${head}${body}</table></div>
+    <div class="an-foot">Angka utama = rata-rata % kontribusi; dalam kurung = % capaian terhadap bobot maksimum metrik.</div>`);
+}
+
+function anRenderDonut(d, agents) {
+  const rows = d.filter(r => !isNaN(anN(r.grandTotal)));
+  const tot = rows.length;
+  const ach = rows.filter(r => computeStatus(r.grandTotal) === 'Achieved').length;
+  const pct = tot ? ach / tot * 100 : 0;
+  const R = 54, C = 2 * Math.PI * R;
+  const svg = `<svg viewBox="0 0 160 160" style="width:158px;height:158px;display:block;flex-shrink:0">
+    <circle cx="80" cy="80" r="${R}" fill="none" stroke="#fee2e2" stroke-width="20"/>
+    <circle cx="80" cy="80" r="${R}" fill="none" stroke="#22c55e" stroke-width="20"
+      stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 80 80)"/>
+    <text x="80" y="77" text-anchor="middle" font-size="23" font-weight="800" fill="#0f172a">${Math.round(pct)}%</text>
+    <text x="80" y="95" text-anchor="middle" font-size="9.5" fill="#64748b">Achieved</text>
+  </svg>`;
+  const perAgent = agents.map(a => {
+    const rs = d.filter(r => r.nama === a && !isNaN(anN(r.grandTotal)));
+    const a2 = rs.filter(r => computeStatus(r.grandTotal) === 'Achieved').length;
+    const p = rs.length ? a2 / rs.length * 100 : 0;
+    return `<div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11.2px;color:var(--g6);margin-bottom:3px">
+        <span style="font-weight:600">${anEsc(a)}</span><span>${a2}/${rs.length} · ${Math.round(p)}%</span></div>
+      <div class="an-bar-track" style="height:7px"><div class="an-bar-fill" style="width:${p}%;background:var(--ok5)"></div></div>
+    </div>`;
+  }).join('');
+  anSet('anDonut', `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${svg}
+    <div style="flex:1;min-width:160px">
+      <div class="an-legend" style="margin-bottom:10px">
+        <span><i style="background:#22c55e"></i>Achieved ${ach}</span>
+        <span><i style="background:#ef4444"></i>Not Achieved ${tot - ach}</span>
+      </div>${perAgent}
+      <div class="an-foot">Total ${tot} entri pada rentang terpilih.</div>
+    </div></div>`);
+}
+
+function anRenderDelta(d, agents) {
+  const rows = agents.map(a => {
+    const rs = d.filter(r => r.nama === a).sort((x,y) => anPK(x.periode) - anPK(y.periode));
+    const last = rs[rs.length - 1], prev = rs[rs.length - 2];
+    const lv = last ? anN(last.grandTotal) : NaN;
+    const pv = prev ? anN(prev.grandTotal) : NaN;
+    const delta = (!isNaN(lv) && !isNaN(pv)) ? lv - pv : NaN;
+    let streak = 0;
+    for (let i = rs.length - 1; i >= 0; i--) { if (computeStatus(rs[i].grandTotal) === 'Achieved') streak++; else break; }
+    return { a, last, prev, lv, pv, delta, streak };
+  }).sort((x,y) => (isNaN(y.delta) ? -999 : y.delta) - (isNaN(x.delta) ? -999 : x.delta));
+  if (!rows.length) { anSet('anDelta','<div class="an-foot">Tidak ada data.</div>'); return; }
+  const body = rows.map(r => {
+    const cls = isNaN(r.delta) ? 'an-flat' : r.delta > 0 ? 'an-up' : r.delta < 0 ? 'an-down' : 'an-flat';
+    const txt = isNaN(r.delta) ? '—' : (r.delta > 0 ? '+' : '') + r.delta.toFixed(1) + ' pts';
+    return `<tr>
+      <td style="font-weight:600">${anEsc(r.a)}</td>
+      <td style="color:var(--g5);font-size:10.8px;white-space:normal;max-width:130px">${anEsc(r.last ? r.last.periode : '—')}</td>
+      <td style="text-align:right;font-weight:700">${isNaN(r.lv) ? '—' : r.lv.toFixed(0) + '%'}</td>
+      <td style="text-align:right;color:var(--g5)">${isNaN(r.pv) ? '—' : r.pv.toFixed(0) + '%'}</td>
+      <td style="text-align:right" class="${cls}">${txt}</td>
+      <td style="text-align:right;color:var(--g5)">${r.streak ? '🔥 ' + r.streak : '—'}</td>
+    </tr>`;
+  }).join('');
+  anSet('anDelta', `<table class="an-tbl"><thead><tr>
+      <th>Agen</th><th>Periode Terbaru</th><th style="text-align:right">GT</th><th style="text-align:right">Prev</th><th style="text-align:right">Δ</th><th style="text-align:right">Streak ✓</th>
+    </tr></thead><tbody>${body}</tbody></table>
+    <div class="an-foot">Streak = jumlah periode Achieved berturut-turut sampai periode terbaru.</div>`);
+}
+
+function anRenderInsight(d, agents) {
+  const gts = d.map(r => anN(r.grandTotal)).filter(v => !isNaN(v));
+  const avg = anAvg(gts);
+  const ach = d.filter(r => computeStatus(r.grandTotal) === 'Achieved').length;
+  const byA = {};
+  d.forEach(r => { const v = anN(r.grandTotal); if (!isNaN(v)) (byA[r.nama] = byA[r.nama] || []).push(v); });
+  const ranked = Object.entries(byA).map(([n,v]) => ({ n, avg: anAvg(v) })).sort((a,b) => b.avg - a.avg);
+  const metricAgg = AN_M.map(m => {
+    const v = d.map(r => anN(r[m.k])).filter(x => !isNaN(x));
+    return { ...m, avg: anAvg(v) };
+  }).filter(x => !isNaN(x.avg));
+  const weak = metricAgg.slice().sort((a,b) => (a.avg/a.max) - (b.avg/b.max))[0];
+  const strong = metricAgg.slice().sort((a,b) => (b.avg/b.max) - (a.avg/a.max))[0];
+  const issues = anValidate(d);
+
+  const deltas = agents.map(a => {
+    const rs = d.filter(r => r.nama === a).sort((x,y) => anPK(x.periode) - anPK(y.periode));
+    const lv = rs.length ? anN(rs[rs.length-1].grandTotal) : NaN;
+    const pv = rs.length > 1 ? anN(rs[rs.length-2].grandTotal) : NaN;
+    return { a, d: (!isNaN(lv) && !isNaN(pv)) ? lv - pv : NaN };
+  }).filter(x => !isNaN(x.d));
+  deltas.sort((x,y) => y.d - x.d);
+  const riser = deltas[0], faller = deltas[deltas.length - 1];
+  const perfect = metricAgg.filter(m => m.avg >= m.max - 0.001);
+
+  const ins = [];
+  if (ranked.length) {
+    ins.push(`<li><span class="ic">🥇</span><span><b>${anEsc(ranked[0].n)}</b> tertinggi dengan rata-rata <b>${ranked[0].avg.toFixed(1)}%</b>${ranked.length > 1 ? `, disusul ${anEsc(ranked[1].n)} (${ranked[1].avg.toFixed(1)}%).` : '.'}</span></li>`);
+  }
+  if (ranked.length > 1) {
+    const last = ranked[ranked.length - 1];
+    ins.push(`<li><span class="ic">⚠️</span><span><b>${anEsc(last.n)}</b> paling rendah (${last.avg.toFixed(1)}%), selisih <b>${(ranked[0].avg - last.avg).toFixed(1)} poin</b> dari yang tertinggi.</span></li>`);
+  }
+  if (weak) {
+    const pot = weak.max - weak.avg;
+    ins.push(`<li><span class="ic">🎯</span><span>Metrik paling bocor: <b>${weak.l}</b> — rata-rata ${weak.avg.toFixed(1)} dari maks ${weak.max} (${Math.round(weak.avg/weak.max*100)}%). Kalau dibenahi penuh, Grand Total naik hingga <b>+${pot.toFixed(1)} poin</b>.</span></li>`);
+  }
+  if (strong) {
+    ins.push(`<li><span class="ic">💪</span><span>Kekuatan utama: <b>${strong.l}</b> (${Math.round(strong.avg/strong.max*100)}% dari bobot). Jaga konsistensinya.</span></li>`);
+  }
+  if (riser && riser.d > 0) {
+    ins.push(`<li><span class="ic">📈</span><span><b>${anEsc(riser.a)}</b> naik paling tajam: <b class="an-up">+${riser.d.toFixed(1)} pts</b> vs periode sebelumnya.</span></li>`);
+  }
+  if (faller && faller.d < 0) {
+    ins.push(`<li><span class="ic">📉</span><span><b>${anEsc(faller.a)}</b> turun <b class="an-down">${faller.d.toFixed(1)} pts</b> — perlu dicek penyebabnya (absensi / QA / CSAT).</span></li>`);
+  }
+  ins.push(`<li><span class="ic">✅</span><span>${ach} dari ${d.length} entri Achieved (${d.length ? Math.round(ach/d.length*100) : 0}%), rata-rata skor <b>${isNaN(avg) ? '—' : avg.toFixed(1) + '%'}</b>.</span></li>`);
+  if (perfect.length) {
+    ins.push(`<li><span class="ic">⭐</span><span>Metrik yang sudah maksimal di rentang ini: <b>${perfect.map(x => x.l).join(', ')}</b>.</span></li>`);
+  }
+  if (issues.length) {
+    ins.push(`<li><span class="ic">🔍</span><span><b>${issues.length} sel</b> % kontribusi tidak sama dengan poin × bobot — lihat panel Validasi di bawah sebelum dipakai untuk penilaian.</span></li>`);
+  } else {
+    ins.push(`<li><span class="ic">🔍</span><span>Semua % kontribusi konsisten dengan poin pada rentang ini. 👍</span></li>`);
+  }
+  anSet('anInsight', `<ul class="an-ins">${ins.join('')}</ul>`);
+}
+
+function anRenderValidasi(d) {
+  const issues = anValidate(d);
+  const badge = $('anValBadge');
+  if (badge) {
+    if (issues.length) { badge.textContent = `⚠️ ${issues.length} sel perlu dicek`; badge.style.background = 'var(--warn1)'; badge.style.color = 'var(--warn7)'; }
+    else { badge.textContent = '✅ Semua konsisten'; badge.style.background = 'var(--ok1)'; badge.style.color = 'var(--ok7)'; }
+  }
+  if (!issues.length) {
+    anSet('anValidasi', '<div style="font-size:12px;color:var(--ok7);background:var(--ok1);border:1px solid rgba(34,197,94,.25);border-radius:9px;padding:10px 12px">✅ Tidak ada ketidakcocokan. Semua % kontribusi = Poin × bobot/5 pada rentang terpilih.</div>');
+    return;
+  }
+  // group per row
+  const byRow = {};
+  issues.forEach(i => {
+    const k = i.nama + '||' + i.periode;
+    (byRow[k] = byRow[k] || { nama:i.nama, periode:i.periode, items:[], impact:0 });
+    byRow[k].items.push(i);
+    byRow[k].impact += i.diff;
+  });
+  const rows = Object.values(byRow).sort((a,b) => Math.abs(b.impact) - Math.abs(a.impact));
+  const body = rows.slice(0, 30).map(r => {
+    const detail = r.items.map(i => `${i.m}: poin ${i.poin} → tercatat ${i.pct}% (harus ${i.exp}%)`).join('<br>');
+    const cls = r.impact > 0 ? 'an-up' : 'an-down';
+    return `<tr>
+      <td style="font-weight:600">${anEsc(r.nama)}</td>
+      <td style="color:var(--g5);font-size:10.6px;white-space:normal;max-width:150px">${anEsc(r.periode)}</td>
+      <td style="font-size:10.8px;line-height:1.45">${detail}</td>
+      <td style="text-align:right" class="${cls}">${(r.impact > 0 ? '+' : '') + r.impact.toFixed(1)}</td>
+    </tr>`;
+  }).join('');
+  const totImpact = rows.reduce((s,r) => s + r.impact, 0);
+  const affected = rows.length;
+  anSet('anValidasi', `<div style="font-size:11.5px;color:var(--g6);margin-bottom:10px;line-height:1.5">
+      Ditemukan <b>${issues.length} sel</b> di <b>${affected} baris</b> yang tidak konsisten. Total selisih <b class="${totImpact >= 0 ? 'an-up' : 'an-down'}">${(totImpact > 0 ? '+' : '') + totImpact.toFixed(1)} poin</b>
+      ${totImpact > 0 ? '→ skor saat ini <b>lebih tinggi</b> dari seharusnya' : totImpact < 0 ? '→ skor saat ini <b>lebih rendah</b> dari seharusnya' : ''}.
+      Dashboard menghitung Grand Total dari kolom <b>% kontribusi</b>, jadi selisih ini langsung mempengaruhi skor & status.
+    </div>
+    <div class="an-val-wrap"><table class="an-tbl"><thead><tr>
+      <th>Agen</th><th>Periode</th><th>Detail</th><th style="text-align:right">Δ Poin</th>
+    </tr></thead><tbody>${body}</tbody></table></div>
+    <div class="an-foot">Ditampilkan maks. 30 baris dengan selisih terbesar. Δ positif = % tercatat lebih besar dari poin (skor terlihat lebih bagus).</div>`);
+}
+
+function anRenderFormula() {
+  anSet('anFormula', `<div class="an-formula">
+    <div class="an-formula-box"><h4>Blok 1 · Service Level (maks 55)</h4><p>
+      <code>FR SLA</code> maks 25% · 5%/poin<br>
+      <code>Res. Time</code> maks 20% · 4%/poin<br>
+      <code>FCR</code> maks 10% · 2%/poin<br>
+      <b>Total SL</b> = jumlah 3 % di atas.</p></div>
+    <div class="an-formula-box"><h4>Blok 2 · Service Quality (maks 45)</h4><p>
+      <code>CSAT</code> maks 20% · 4%/poin<br>
+      <code>QA Score</code> maks 15% · 3%/poin<br>
+      <code>Attendance</code> maks 10% · 2%/poin<br>
+      <b>Total SQ</b> = jumlah 3 % di atas.</p></div>
+    <div class="an-formula-box"><h4>Grand Total &amp; Status</h4><p>
+      <code>Grand Total = Total SL + Total SQ</code> (maks 100)<br>
+      <code>Status</code> = <b>Achieved</b> bila Grand Total ≥ 90, selain itu <b>Not Achieved</b>.<br>
+      Status selalu dihitung ulang dari Grand Total saat data dimuat — tidak mengikuti nilai tersimpan.</p></div>
+    <div class="an-formula-box"><h4>Rumus Validasi</h4><p>
+      <code>% kontribusi = Poin × (bobot ÷ 5)</code><br>
+      Contoh: FR SLA poin 4 → 4 × 5 = <b>20%</b>. QA poin 3 → 3 × 3 = <b>9%</b>.<br>
+      Kalau % tidak sama dengan hasil ini, skor akan bias meski poinnya benar.</p></div>
+  </div>`);
+}
+
+function renderAnalytics() {
+  if (!$('anKpis')) return;
+  const { d, agents, periods } = anScoped();
+  const scope = $('anScope');
+  if (scope) scope.textContent = `${d.length} entri · ${periods.length} periode · ${agents.length} agen`;
+  if (!d.length) {
+    ['anKpis','anTrend','anContrib','anHeat','anDonut','anDelta','anInsight','anValidasi','anFormula'].forEach(id => anSet(id, '<div class="an-foot">Tidak ada data pada filter/rentang ini.</div>'));
+    return;
+  }
+  anRenderKpis(d);
+  anRenderTrend(d, agents, periods);
+  anRenderContrib(d);
+  anRenderHeat(d, agents);
+  anRenderDonut(d, agents);
+  anRenderDelta(d, agents);
+  anRenderInsight(d, agents);
+  anRenderValidasi(d);
+  anRenderFormula();
+  const b = $('sbBadgeAnalitik'); if (b) b.textContent = periods.length;
 }
 
 /* ═══════════════════
